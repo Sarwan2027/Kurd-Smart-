@@ -1,5 +1,5 @@
 // Paste your two values from Supabase > Project Settings > API
-const SUPABASE_URL = "https://qfirrkrlmnspupkarx.supabase.co";
+const SUPABASE_URL = "https://qfirrklrlmnspxupkarx.supabase.co";
 const SUPABASE_KEY = "sb_publishable_6Nxt--8CjwNGJsEMPmo_AQ_9B2cX9N0"; // the public "anon" / "publishable" key. Never the secret key.
 
 (() => {
@@ -160,5 +160,3 @@ const room = sb.channel("online", { config: { presence: { key: vid } } });
 room.on("presence", { event: "sync" }, () => { online = Object.keys(room.presenceState()).length; stats(); })
   .subscribe(s => s === "SUBSCRIBED" && room.track({}));
 })();
-
-
