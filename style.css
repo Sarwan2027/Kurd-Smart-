@@ -1827,3 +1827,133 @@ html[data-theme="dark"] #nav-menu li a.active { color: #fff; }
 }
 .yt-short.is-playing::after { display: none; }
 .yt-short:focus-visible { outline: 3px solid var(--secondary-color); outline-offset: -3px; }
+
+/* ==========================================================
+   KURD SMART — MODERN LOGIN / SIGN-UP
+   ========================================================== */
+
+.ks-dialog {
+    width: min(92%, 440px);
+    max-width: 440px;
+    padding: 38px 32px 30px;
+    margin: auto;
+    border: 1px solid var(--border);
+    border-radius: 26px;
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: 0 25px 80px rgba(0, 0, 0, .25);
+    overflow: visible;
+}
+
+.ks-dialog::backdrop {
+    background: rgba(8, 20, 38, .68);
+    backdrop-filter: blur(7px);
+}
+
+.ks-dialog form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+}
+
+.ks-dialog form h3 {
+    color: var(--accent-text);
+    font-size: 1.65rem;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.ks-dialog input {
+    width: 100%;
+    min-height: 52px;
+    padding: 13px 17px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: var(--surface-2);
+    color: var(--text);
+    font: inherit;
+    font-size: .95rem;
+    outline: none;
+    transition: border-color .25s ease, box-shadow .25s ease;
+}
+
+.ks-dialog input::placeholder {
+    color: var(--text-muted);
+    opacity: .85;
+}
+
+.ks-dialog input:focus {
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 4px rgba(255, 140, 66, .13);
+}
+
+.ks-dialog form .btn {
+    width: 100%;
+    min-height: 50px;
+    margin-top: 5px;
+    border: none;
+    border-radius: 13px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.ks-dialog form .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(255, 140, 66, .2);
+}
+
+.ks-dialog .ks-link {
+    align-self: center;
+    padding: 7px 12px;
+    border: none;
+    background: transparent;
+    color: var(--secondary-color);
+    font: inherit;
+    font-size: .9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity .2s ease;
+}
+
+.ks-dialog .ks-link:hover {
+    opacity: .7;
+}
+
+.ks-dialog form .ks-link:last-child {
+    position: absolute;
+    top: 12px;
+    right: 15px;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border-radius: 50%;
+    background: var(--surface-2);
+    color: var(--text-muted);
+    font-size: 1.1rem;
+}
+
+html[lang="en"] .ks-dialog form {
+    direction: ltr;
+    text-align: left;
+}
+
+html[lang="ku"] .ks-dialog form {
+    direction: rtl;
+    text-align: right;
+}
+
+@media (max-width: 480px) {
+    .ks-dialog {
+        width: calc(100% - 28px);
+        padding: 36px 22px 25px;
+        border-radius: 21px;
+    }
+
+    .ks-dialog form h3 {
+        font-size: 1.4rem;
+    }
+}
+
