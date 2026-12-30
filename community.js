@@ -27,6 +27,10 @@ function authDialog(isNew = false) {
   const form = h("form", {}, h("h3", { textContent: t(isNew ? "signup" : "login") }), isNew && name, email, pass,
     h("button", { className: "btn", textContent: t(isNew ? "signup" : "login") }),
     h("button", { type: "button", className: "ks-link", textContent: t(isNew ? "login" : "signup"), onclick: () => authDialog(!isNew) }),
+    !isNew && h("button", { type: "button", className: "ks-link", textContent: document.documentElement.lang === "en" ? "Forgot password?" : "وشەی نهێنیت بیرچووە؟", onclick: async () => {
+      if (!email.reportValidity()) return;
+      await run(sb.auth.resetPasswordForEmail(email.value, { redirectTo: location.origin + location.pathname })); dialog.close(); alert(t("check")); } }),
+    isNew && h("a", { href: "privacy.html", target: "_blank", textContent: "Privacy & rules | یاساکان" }),
     h("button", { type: "button", className: "ks-link", textContent: "✕", onclick: () => dialog.close() }));
   form.onsubmit = async e => {
     e.preventDefault();
@@ -72,7 +76,22 @@ function actions(item) {
   counts(); return box;
 }
 const entry = (table, r, reload) => h("p", {}, h("b", { textContent: r.profiles.name + ": " }), r.body,
-  (admin || r.user_id === user?.id) && h("button", { type: "button", className: "ks-link", textContent: t("del"), onclick: async () => { await run(sb.from(table).delete().eq("id", r.id)); reload(); } }));
+  (admin || r.user_id === user?.id) && h("button", { type: "button", className: "ks-link", textContent: t("del"), onclick: async () => { await run(sb.from(table).delete().eq("id", r.id)); reload(); } }),
+  user && r.user_id !== user.id && h("button", { type: "button", className: "ks-link", textContent: "🚩", title: "Report", onclick: async e => {
+    const { error } = await sb.from("reports").insert({ kind: table, ref: r.id }); if (error && error.code !== "23505") return alert(error.message); e.target.textContent = "✅"; } }));
+async function reports() {
+  $("ksReports")?.remove();
+  if (!admin) return;
+  const { data } = await sb.from("reports").select("*");
+  if (!data?.length) return;
+  const box = h("details", { id: "ksReports", className: "ks-card" }, h("summary", { textContent: "🚩 " + data.length }));
+  for (const r of data) {
+    const { data: target } = await sb.from(r.kind).select("body").eq("id", r.ref).maybeSingle();
+    const done = async remove => { if (remove) await run(sb.from(r.kind).delete().eq("id", r.ref)); await run(sb.from("reports").delete().eq("id", r.id)); render(); };
+    box.append(h("p", {}, target?.body ?? "—", h("button", { textContent: t("del"), onclick: () => done(true) }), h("button", { textContent: "✓ OK", onclick: () => done(false) })));
+  }
+  $("ksReports")?.remove(); $("ksStats").after(box);
+}
 
 function attach(parent, item) {
   parent.querySelector(":scope > .ks-actions")?.remove();
@@ -135,17 +154,37 @@ async function posts() {
 
 let online = "…", today = "…";
 const stats = () => $("ksStats").textContent = `🟢 ${t("online")}: ${online}   📅 ${t("today")}: ${today}`;
+// Admin only: who is online (and who visited in the last 24 hours)
+async function beat() {
+  let box = $("ksWho");
+  if (!user) return box?.remove();
+  await sb.rpc("beat");
+  if (!admin) return box?.remove();
+  const { data } = await sb.rpc("who_online");
+  if (!data) return;
+  if (!box) $("ksStats").after(box = h("details", { id: "ksWho", className: "ks-card" }));
+  const live = r => Date.now() - new Date(r.at) < 150000;
+  box.replaceChildren(h("summary", { textContent: `👥 ${data.filter(live).length} 🟢 / ${data.length} (24h)` }),
+    ...data.map(r => h("p", { textContent: `${live(r) ? "🟢" : "⚪"} ${r.name} | ${r.email} | ${new Date(r.at).toLocaleTimeString()}` })));
+}
 function render() {
   $("ksAccount").textContent = user ? t("logout") : t("login");
   if (!sb) { $("ksFeedback").textContent = $("ksPublish").textContent = t("off"); return; }
-  stats(); decorate(); feedback(); posts();
+  stats(); reports(); beat(); decorate(); feedback(); posts();
 }
 $("ksAccount").onclick = () => !sb ? alert(t("off")) : user ? sb.auth.signOut() : authDialog();
 new MutationObserver(render).observe(document.documentElement, { attributeFilter: ["lang"] });
 if (!sb) return render();
 
 let seen;
-sb.auth.onAuthStateChange((_, session) => setTimeout(async () => {
+setInterval(beat, 60000);
+sb.auth.onAuthStateChange((event, session) => setTimeout(async () => {
+  if (event === "PASSWORD_RECOVERY") {
+    const pass = h("input", { type: "password", minLength: 6, required: true, placeholder: t("pass") });
+    const form = h("form", {}, pass, h("button", { className: "btn", textContent: "OK" }));
+    form.onsubmit = async e => { e.preventDefault(); await run(sb.auth.updateUser({ password: pass.value })); dialog.close(); alert("✅"); };
+    dialog.replaceChildren(form); if (!dialog.open) dialog.showModal();
+  }
   const id = session?.user.id ?? null;
   if (id === seen) return; seen = id; user = session?.user ?? null;
   admin = user ? !!(await run(sb.from("profiles").select("is_admin").eq("id", id).single())).is_admin : false;
