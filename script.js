@@ -121,11 +121,11 @@ const translations = {
   aboutBtn: "Learn more",
 
   communityTag: "🌍 The Kurd Smart Community",
-  communityTitle: "We're not just a website",
-  communityDesc: "Thousands of people learn and grow together here, every day.",
-  community1: "Members", community2: "Feedback", community3: "Recommended books",
-  communityEveryDay: "Every Day", community4: "We keep growing",
-  communityBtn: "Join our community",
+  communityTitle: "Be one of the first members",
+  communityDesc: "Kurd Smart is just getting started. Come and build it with us.",
+  community1: "Books and videos", community2: "Share your opinion", community3: "Post quotes and books",
+  communityEveryDay: "Every day", community4: "A new quote",
+  communityBtn: "Join now",
 
   testimonialsTag: "💬 User Feedback",
   testimonialsTitle: "What people say about Kurd Smart",
@@ -473,7 +473,7 @@ function renderStreak() {
   let msgKu, msgEn;
   if (streak >= 30) { msgKu = "مانگێک بەردەوامی! 👑"; msgEn = "A whole month of consistency! 👑"; }
   else if (streak >= 7) { msgKu = "یەک هەفتەی تەواو! سەرسوڕهێنەرە 🌟"; msgEn = "A full week streak! Amazing 🌟"; }
-  else if (streak >= 3) { msgKu = " بەردەوامبە 🔥"; msgEn = "You're on fire! Keep going 🔥"; }
+  else if (streak >= 3) { msgKu = "بەردەوامبە 🔥"; msgEn = "You're on fire! Keep going 🔥"; }
   else { msgKu = "هەموو ڕۆژێک سەردانمان بکە 🌻"; msgEn = "Keep visiting every day 🌻"; }
 
   if (streakMsgEl) streakMsgEl.textContent = isEn ? msgEn : msgKu;

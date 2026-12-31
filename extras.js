@@ -79,3 +79,19 @@ addEventListener("beforeinstallprompt", e => {
 });
 (document.querySelector("footer") || document.body).append(el("a", { href: "privacy.html", className: "ks-privacy", textContent: "تایبەتمەندی و یاساکان | Privacy & rules" }));
 })();
+
+// Menu links in both languages, and the join button
+(() => {
+  const set = () => { const e = document.documentElement.lang === "en";
+    for (const [id, ku, en] of [["publish", "➕ بڵاوکردنەوە", "➕ Publish"], ["feedback", "فیدباک", "Feedback"]]) {
+      const a = document.querySelector(`#nav-menu a[href="#${id}"]`); if (a) a.textContent = e ? en : ku; } };
+  set(); new MutationObserver(set).observe(document.documentElement, { attributeFilter: ["lang"] });
+  document.querySelector('[data-i18n="communityBtn"]')?.addEventListener("click", e => {
+    const b = document.getElementById("ksAccount");
+    if (b && /Log in|چوونەژوورەوە/.test(b.textContent)) { e.preventDefault(); b.click(); }
+  });
+})();
+
+(() => { const set = () => { for (const [k, ku, en] of [["Read","خوێندن","Read"],["Voice","ڕا","Your voice"],["Publish","بڵاوبکەوە","Publish"]]) {
+  const n = document.querySelector(`[data-i18n="ksC${k}"]`); if (n) n.textContent = document.documentElement.lang === "en" ? en : ku; } };
+  set(); new MutationObserver(() => setTimeout(set)).observe(document.documentElement, { attributeFilter: ["lang"] }); })();
