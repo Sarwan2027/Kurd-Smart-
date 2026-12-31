@@ -2120,3 +2120,12 @@ Quote Card
 /* One looping video behind every quote */
 .ks-quote-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; pointer-events: none; }
 .quote-story-image > :not(.ks-quote-video) { position: relative; z-index: 1; }
+
+/* Opening video: same frame as the old picture */
+.hero-image video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: var(--radius-lg);
+}
+.hero-image video { display: block; width: 100%; height: auto; aspect-ratio: 1; }
