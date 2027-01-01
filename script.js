@@ -472,7 +472,7 @@ function renderStreak() {
 
   let msgKu, msgEn;
   if (streak >= 30) { msgKu = "مانگێک بەردەوامی! 👑"; msgEn = "A whole month of consistency! 👑"; }
-  else if (streak >= 7) { msgKu = "یەک هەفتەی تەواو! سەرسوڕهێنەرە 🌟"; msgEn = "A full week streak! Amazing 🌟"; }
+  else if (streak >= 7) { msgKu = "یەک هەفتەیە لەگەڵمانی، بەردەوامبە شێرەکەم 😎"; msgEn = "A full week streak! Amazing 🌟"; }
   else if (streak >= 3) { msgKu = "بەردەوامبە 🔥"; msgEn = "You're on fire! Keep going 🔥"; }
   else { msgKu = "هەموو ڕۆژێک سەردانمان بکە 🌻"; msgEn = "Keep visiting every day 🌻"; }
 
